@@ -1,0 +1,18 @@
+# Vendor downloads (schematics, datasheets, demos, tools) stay local: large, binary, not ours.
+vendor/*
+!vendor/README.md
+
+# Never commit secrets or device identities
+*.pem
+*.key
+.env
+.env.*
+sdkconfig
+
+# Build output and editor / OS clutter
+build/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
