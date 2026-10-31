@@ -10,11 +10,18 @@
 ## Planned sections
 
 `chips/` (ESP32, ESP32-P4, SIM7600 quirks), `idf/` (v6 setup, components, pitfalls). Until they exist, the
-verified notes are in `rmx-mower-modem-probe/knowledge/` (02 modem, 03 ESP-IDF, 04 esp_modem/PPP).
+verified notes are on the Blade of Grass wiki (moved there from `rmx-mower-modem-probe/knowledge/` on
+2026-10-31): [Modem-SIM7600](https://github.com/rmx-lt/blade-of-grass/wiki/Modem-SIM7600),
+[Modem-ESP-IDF-Environment](https://github.com/rmx-lt/blade-of-grass/wiki/Modem-ESP-IDF-Environment),
+[Modem-PPP](https://github.com/rmx-lt/blade-of-grass/wiki/Modem-PPP). Local wiki clone:
+`C:\Projects\blade-of-grass.wiki`.
 
 ## Projects that use this hub
 
-| Project | Repo / path |
-|---|---|
-| Mower modem probe (LTE, MQTT/TLS, HTTPS, OTA) | `rmx-mower-modem-probe` (`C:\Projects\blade-of-grass\rmx-mower\rmx-mower-modem-probe`) |
-| Mower comms firmware | `rmx-mower-modem` |
+Project knowledge (server contracts, plans, decisions) lives with the project, and project work is tracked
+in its issues. This hub keeps only reusable facts.
+
+| Project | Code | Knowledge | Work |
+|---|---|---|---|
+| Blade of Grass: mower modem probe (LTE, MQTT/TLS, HTTPS, OTA) | `rmx-lt/rmx-mower-modem-probe` (`C:\Projects\blade-of-grass\rmx-mower\rmx-mower-modem-probe`) | [wiki Modem-*](https://github.com/rmx-lt/blade-of-grass/wiki/Modem-Knowledge) | [project board](https://github.com/orgs/rmx-lt/projects/1) |
+| Blade of Grass: mower comms firmware | `rmx-lt/rmx-mower-modem` | [wiki Mower-Hardware](https://github.com/rmx-lt/blade-of-grass/wiki/Mower-Hardware) | [project board](https://github.com/orgs/rmx-lt/projects/1) |
