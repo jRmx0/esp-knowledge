@@ -1,7 +1,7 @@
 # esp-knowledge — notes for agents
 
 Hardware facts that are true in any project: boards, chips, modules, quirks and vendor files. Procedures and
-tool tips belong to espstack (`jRmx0/espstack`), ESP-IDF APIs come from the Espressif docs, and project
+tool tips belong to espstack (`jRmx0/plugins`, folder `plugins/espstack/`), ESP-IDF APIs come from the Espressif docs, and project
 decisions stay in the project repos, which link here.
 
 **Read [INDEX.md](INDEX.md) first.**

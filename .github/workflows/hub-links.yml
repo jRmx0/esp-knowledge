@@ -1,4 +1,4 @@
-# Project links to hub sections that a PR changes or removes must be named in the PR body (espstack hub_links.py).
+# Project links to hub sections that a PR changes or removes must be named in the PR body (hub_links.py of the espstack plugin in jRmx0/plugins).
 name: hub-links
 
 on:
@@ -17,20 +17,20 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@v4
         with:
-          repository: jRmx0/espstack
+          repository: jRmx0/plugins
           ref: development
           path: .espstack-plugin
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Linked sections that this PR changes
-        run: python .espstack-plugin/plugin/tools/hub_links.py refs --base "origin/$BASE_REF"
+        run: python .espstack-plugin/plugins/espstack/tools/hub_links.py refs --base "origin/$BASE_REF"
         env:
           BASE_REF: ${{ github.base_ref }}
       - name: PR body names them under ## References
         run: |
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
-          python .espstack-plugin/plugin/tools/hub_links.py pr-body --base "origin/$BASE_REF" --body-file "$RUNNER_TEMP/body.md"
+          python .espstack-plugin/plugins/espstack/tools/hub_links.py pr-body --base "origin/$BASE_REF" --body-file "$RUNNER_TEMP/body.md"
         env:
           BASE_REF: ${{ github.base_ref }}
           BODY: ${{ github.event.pull_request.body }}
