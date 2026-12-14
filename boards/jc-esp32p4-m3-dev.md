@@ -56,6 +56,3 @@ through R10, which is marked NC (not fitted).
   can't drive them to flash the P4 without fighting it. Flash over USB1.
 - **CN3 (4-pin):** I2C (GPIO7/8) + 3V3 + GND.
 
-## Lessons
-
-- [../lessons/2026-10-22-modem-to-p4-link.md](../lessons/2026-10-22-modem-to-p4-link.md): linking this board to the T-SIM7600.
