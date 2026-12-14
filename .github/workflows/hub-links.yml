@@ -1,0 +1,36 @@
+# Project links to hub sections that a PR changes or removes must be named in the PR body (espstack hub_links.py).
+name: hub-links
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: jRmx0/espstack
+          ref: development
+          path: .espstack-plugin
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Linked sections that this PR changes
+        run: python .espstack-plugin/plugin/tools/hub_links.py refs --base "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - name: PR body names them under ## References
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python .espstack-plugin/plugin/tools/hub_links.py pr-body --base "origin/$BASE_REF" --body-file "$RUNNER_TEMP/body.md"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BODY: ${{ github.event.pull_request.body }}
