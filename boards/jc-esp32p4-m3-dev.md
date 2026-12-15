@@ -48,6 +48,22 @@ as a UART (TX GPIO32, RX GPIO33) at 921600 baud in both directions at the same t
 The eleven header GPIOs have no other function on the board. GPIO45 also goes to the TF power switch, but
 through R10, which is marked NC (not fitted).
 
+## 5 V power path
+
+*From schematics `1_PWR&SPEAKER.png`, `2_EXPAND_IO&BAT.png` and `5_USB&485.png`. Not measured on hardware.*
+
+```
+USB1/2/3 VBUS, CN2 VIN (through Q2) -> USB5V_IN -> IP5306 VIN
+IP5306 VOUT -> VOUT-BAT -> R22 (marked 1A) -> VCC5V -> JP1 pins 2 and 4
+                                                    -> TLV62569 -> VCC3V3
+```
+
+- **Do not connect an external 5 V source to JP1 pin 2 or 4 while USB, CN2 VIN or a battery supplies the board.** No diode or
+  switch is between these pins and the IP5306 output, only R22. Two sources then drive the same net.
+- `VOUT-BAT` also supplies the speaker amplifier and the LCD backlight converter.
+- The RS-485 chip, J4 pin 1 and J5 pin 1 are on `USB5V_IN`, before the IP5306. Whether they get power when only JP1 is supplied
+  is not verified.
+
 ## Pins already used on the board
 
 | Function | P4 GPIO |
