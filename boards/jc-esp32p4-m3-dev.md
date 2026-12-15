@@ -3,7 +3,7 @@
 Vendor package: [../vendor/JC-ESP32P4-M3-DEV/](../vendor/JC-ESP32P4-M3-DEV/) (schematic PNGs in `5-Schematic/`,
 spec in `2-Specification/`, P4 and C6 datasheets in `4-Driver_IC_Data_Sheet/`, IDF demos for board
 revisions V1.3 and V3x in `1-Demo/IDF-DEMO/`). Facts below are **from the vendor schematic** (2026-10-22)
-unless marked otherwise. Nothing here is verified on hardware yet.
+unless marked otherwise.
 
 ## What it is
 
@@ -22,7 +22,28 @@ ESPHome's page also lists the pin map: <https://devices.esphome.io/devices/guiti
 
 Signals on JP1: 3V3, 5V, GND, **GPIO1, 2, 3, 4, 5, 20, 32, 33, 45, 46, 47**, ES_I2C SDA/SCL (GPIO7/8),
 and the C6's `U0RXD`, `U0TXD`, `IO9` (boot) and `CHIP_PU` (so the C6 can be flashed from the header).
-Pin positions: check the silkscreen; the schematic image is hard to align row by row.
+
+The board prints only `1` and `2` above the first row, no GPIO names. Odd pins are the column at the board edge.
+With JP1 on the left and the USB ports on the right, row 1 is at the top, next to the red antenna.
+
+| Odd pin (board edge) | Signal | Even pin | Signal |
+|---|---|---|---|
+| 1 | 3V3 | 2 | 5V |
+| 3 | 3V3 | 4 | 5V |
+| 5 | GND | 6 | GND |
+| 7 | GPIO1 | 8 | not connected |
+| 9 | GPIO2 | 10 | GPIO47 |
+| 11 | GPIO3 | 12 | GPIO46 |
+| 13 | GPIO4 | 14 | GPIO45 |
+| 15 | GPIO5 | 16 | GND |
+| 17 | GPIO20 | 18 | 3V3 |
+| 19 | GPIO32 | 20 | C6_U0RXD |
+| 21 | GPIO33 | 22 | C6_U0TXD |
+| 23 | ES_I2C_SDA | 24 | C6_IO9 |
+| 25 | ES_I2C_SCL | 26 | C6_CHIP_PU |
+
+*From schematic `2_EXPAND_IO&BAT.png` and the vendor photo. Pins 19 and 21 verified on hardware 2026-12-15:* they work
+as a UART (TX GPIO32, RX GPIO33) at 921600 baud in both directions at the same time.
 
 The eleven header GPIOs have no other function on the board. GPIO45 also goes to the TF power switch, but
 through R10, which is marked NC (not fitted).
