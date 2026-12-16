@@ -81,6 +81,15 @@ IP5306 VOUT -> VOUT-BAT -> R22 (marked 1A) -> VCC5V -> JP1 pins 2 and 4
 | Battery ADC | 53 |
 | Strapping | 34–38 (35 low at reset = download mode; 36 has a 10 kΩ pull-up) |
 
+## Firmware of the C6
+
+Verified on hardware (2026-12-16), one board:
+
+- The C6 came with the `esp_hosted` firmware 2.3.2. A P4 with `esp_hosted` 2.13.1 still opened an access point
+  with it, but logged `Version mismatch` and a warning about RPC timeouts.
+- The P4 can update the C6 over SDIO, without a wire to JP1: the example `host_performs_slave_ota` of `esp_hosted`
+  2.13.1 wrote version 2.13.1. The SDIO pins and the reset pin in the table above are the defaults of `esp_hosted`.
+
 ## Serial connectors: gotchas
 
 - **J5 (4-pin, UART1 on GPIO26/27) is not a clean UART.** The onboard MAX485 receiver output also drives
