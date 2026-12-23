@@ -66,6 +66,20 @@ ends with CR LF. The module answers `$command,<command>,response: OK*<checksum>`
   In 253 messages, the speed was never more than 2.4 times its deviation in the same message. So a direction is
   useful only when the speed is several times its deviation.
 
+## Restart and checksums
+
+*Verified on hardware (2026-12-23), same board and firmware, except where noted.*
+
+- After each start, the module sends `$devicename,COM2*64` on COM2. Then it sends nothing until a new command comes. So a
+  host that sees this line must send its commands again. The module takes them at once.
+- The checksum is the XOR of the characters, in hexadecimal. In the sentences of the module itself (`$devicename`,
+  `$command`), the `$` counts too. In the NMEA sentence GNGGA it does not, as in the standard.
+
+## Corrections
+
+*From the command manual (R1.4), not tested:* the default mode is a rover, and the module finds the RTCM format by itself.
+So a host writes the RTCM messages to the port without a command before them.
+
 ## Test without satellites or with a restart
 
 These commands need no person and no change of a wire. *Verified on hardware (2026-12-23), same board and firmware,
