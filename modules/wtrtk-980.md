@@ -1,7 +1,7 @@
 # WTRTK-980 (GNSS board with a Unicore UM980)
 
-Sources: the quick guide of the board, a photo of one board (2026-12-22), and a test of that board with an ESP32-P4
-(2026-12-22).
+Sources: the quick guide of the board, the Unicore N4 command manual (R1.1), a photo of one board (2026-12-22), and tests of that board with an ESP32-P4
+(2026-12-22 and 2026-12-23).
 
 ## Pins
 
@@ -41,7 +41,7 @@ ends with CR LF. The module answers `$command,<command>,response: OK*<checksum>`
 | `LOG GNGGA ONCE` or `GNGGA` | One GGA sentence |
 | `GNGGA 1` or `GNGGA COM2 1` | One GGA sentence each second. `0.2` gives five each second |
 | `GNRMC` | One RMC sentence, with speed and direction |
-| `BESTNAVA` | One line with solution type, position, accuracy and speed. `BESTNAVA 0.2` gives five each second |
+| `BESTNAVA` | One line with solution type, position, accuracy and speed. `BESTNAVA 0.2` gives five each second, `BESTNAVA 0.1` ten |
 | `UNLOG` | Stops all messages of this port |
 | `CONFIG`, `MODE` | The settings and the mode. The board was in the mode `ROVER SURVEY MOW` |
 
@@ -51,3 +51,35 @@ ends with CR LF. The module answers `$command,<command>,response: OK*<checksum>`
   when it sets up its UART pins, and the module takes it as the start of the command. Without the empty line, the module
   refused the first command in 11 of 12 starts. With it, in 0 of 12.
 - The result was a single position (quality 1) with 14 to 16 satellites. Quality with corrections is *unverified*.
+
+## BESTNAVA in detail
+
+*Verified on hardware (2026-12-23), same board and firmware:*
+
+- `BESTNAVA 0.1` gives ten messages each second, about 270 bytes each, so 115200 baud is enough.
+- A message has 30 fields after the `;`. An example in the command manual has 29, without the deviation of the
+  horizontal speed, which is the last one.
+- The checksum is a CRC-32 over the text between `#` and `*`, with the start value 0 and no inversion at the end.
+- Without a position, the message says `INSUFFICIENT_OBS,NONE`, but the deviations of the last position stay in it. Look
+  at the status and not at the numbers.
+- The speed is noisy with weak reception (9 to 14 satellites, accuracy 9 to 20 m). A still antenna showed up to 0.76 m/s.
+  In 253 messages, the speed was never more than 2.4 times its deviation in the same message. So a direction is
+  useful only when the speed is several times its deviation.
+
+## Test without satellites or with a restart
+
+These commands need no person and no change of a wire. *Verified on hardware (2026-12-23), same board and firmware,
+except where noted.*
+
+| Command | Result |
+|---|---|
+| `MASK` | Lists the masks in lines that start with `$CONFIG,MASK`. This board had an elevation mask of 5.0 degrees and a list of masked BDS satellites |
+| `MASK 90` | Ignores every satellite below 90 degrees. The position was gone after 2 s |
+| `MASK 5.0` | Sets the elevation mask back. The position was back after 1 s |
+| `RESET` | Restarts the module. It answers commands again after about 6 s, with 115200 baud and its saved settings. It sends no messages until a command switches them on again. Commands during the restart get no answer |
+
+- Read the elevation mask before you change it, and set the old value again after the test.
+- A mask that was not saved ends with `RESET`. Only `SAVECONFIG` saves the settings (*from the command manual*).
+- `RESET` with a parameter, such as `RESET ALL`, also clears stored satellite data. `FRESET` clears all saved settings
+  (*from the command manual*).
+- After `RESET`, the first position came after 17 s once. With weak reception it can take more than 2 minutes.

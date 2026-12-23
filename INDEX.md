@@ -10,7 +10,7 @@
 | [modules/as5600.md](modules/as5600.md) | AS5600 angle sensor: address, 3.3 V and 5 V wiring, magnet status, angle registers, DIR |
 | [modules/ibt-2.md](modules/ibt-2.md) | IBT-2 motor driver (BTS7960/BTN7960): input levels, enable pins, coast and brake, motor supply |
 | [modules/bosch-0390241509.md](modules/bosch-0390241509.md) | Bosch 0 390 241 509 wiper motor (Audi 8E1 955 119): gear ratio, speed by duty and direction without load |
-| [modules/wtrtk-980.md](modules/wtrtk-980.md) | WTRTK-980 GNSS board (UM980): pins, supply range, serial speed, a test of the wires |
+| [modules/wtrtk-980.md](modules/wtrtk-980.md) | WTRTK-980 GNSS board (UM980): pins, supply range, serial speed, a test of the wires, position commands, a test without satellites |
 | [vendor/README.md](vendor/README.md) | which vendor packages are on disk and where they came from |
 
 ## Projects that use this hub
