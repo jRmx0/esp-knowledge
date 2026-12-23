@@ -4,6 +4,7 @@
 |---|---|
 | [boards/t-sim7600.md](boards/t-sim7600.md) | LilyGo T-SIM7600 (ESP32 + SIM7600G-H): pins, headers, DIP switch, power, flashing |
 | [boards/jc-esp32p4-m3-dev.md](boards/jc-esp32p4-m3-dev.md) | Guition JC-ESP32P4-M3-DEV (ESP32-P4 + C6): pins, headers, 5 V power path, UART/RS-485, boot and reset wiring |
+| [chips/esp32-p4.md](chips/esp32-p4.md) | ESP32-P4 chip: the UART order that loses the sync of the receive FIFO |
 | [chips/sim7600.md](chips/sim7600.md) | SIM7600G-H with an ESP32 host: PWRKEY timing, CMUX behaviour, modem-internal MQTT/TLS, sleep (CSCLK/DTR), PSM/eDRX |
 | [modules/pca9685.md](modules/pca9685.md) | PCA9685 PWM board: supply and input levels, OE, power-on state, ALLCALL address |
 | [modules/tca9548a.md](modules/tca9548a.md) | TCA9548A I2C switch: addresses, which VCC to use between 3.3 V and 5 V, pull-ups, RESET |
