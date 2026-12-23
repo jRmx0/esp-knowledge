@@ -90,6 +90,10 @@ Verified on hardware (2026-12-16), one board:
 - The P4 can update the C6 over SDIO, without a wire to JP1: the example `host_performs_slave_ota` of `esp_hosted`
   2.13.1 wrote version 2.13.1. The SDIO pins and the reset pin in the table above are the defaults of `esp_hosted`.
 
+*Unverified* on hardware, read from the source of `esp_hosted` 2.13.1 (2026-12-23): `esp_wifi_ap_get_sta_list()` on the
+P4 reads address 0 when the C6 does not answer in 5 s, and the P4 restarts. The function `rpc_wifi_ap_get_sta_list`
+uses the answer before it looks for a missing one.
+
 ## Serial connectors: gotchas
 
 - **J5 (4-pin, UART1 on GPIO26/27) is not a clean UART.** The onboard MAX485 receiver output also drives
