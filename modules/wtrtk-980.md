@@ -1,7 +1,7 @@
 # WTRTK-980 (GNSS board with a Unicore UM980)
 
-Sources: the quick guide of the board, the Unicore N4 command manual (R1.1), a photo of one board (2026-12-22), and tests of that board with an ESP32-P4
-(2026-12-22 and 2026-12-23).
+Sources: the quick guide of the board, the Unicore N4 command manual (R1.1), a photo of one board (2026-12-22), and
+tests of that board with an ESP32-P4 (2026-12-22 and 2026-12-23).
 
 ## Pins
 
